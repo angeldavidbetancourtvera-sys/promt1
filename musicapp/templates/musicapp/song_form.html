@@ -1,0 +1,11 @@
+{% extends 'musicapp/base.html' %}
+{% block content %}
+<div class="panel form-panel">
+    <h2>{% if form.instance.pk %}Editar canción{% else %}Agregar canción{% endif %}</h2>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Guardar</button>
+    </form>
+</div>
+{% endblock %}

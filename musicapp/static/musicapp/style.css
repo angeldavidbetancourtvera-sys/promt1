@@ -1,0 +1,74 @@
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #07110f 0%, #0f2e2a 45%, #1ebd9f 100%);
+    color: #eaf7f5;
+}
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2rem;
+    background: rgba(0, 0, 0, 0.75);
+}
+nav a {
+    color: #c8fff3;
+    margin-left: 1rem;
+    text-decoration: none;
+}
+main {
+    padding: 2rem;
+}
+.hero, .panel {
+    background: rgba(4, 18, 16, 0.8);
+    padding: 2rem;
+    border-radius: 16px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+}
+.btn, button {
+    display: inline-block;
+    background: #1ebd9f;
+    color: white;
+    border: none;
+    padding: 0.7rem 1rem;
+    border-radius: 999px;
+    cursor: pointer;
+    text-decoration: none;
+}
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem;
+    margin-top: 1rem;
+}
+.card {
+    background: rgba(255,255,255,0.08);
+    padding: 1rem;
+    border-radius: 12px;
+}
+.toolbar {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    align-items: center;
+    flex-wrap: wrap;
+}
+.actions {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 0.8rem;
+}
+.small {
+    padding: 0.4rem 0.7rem;
+    font-size: 0.9rem;
+}
+.danger {
+    background: #d64545;
+}
+.search-form input, .form-panel input, .form-panel textarea, .form-panel select {
+    width: 100%;
+    padding: 0.7rem;
+    margin-bottom: 0.8rem;
+    border-radius: 8px;
+    border: 1px solid #4bd6bf;
+}

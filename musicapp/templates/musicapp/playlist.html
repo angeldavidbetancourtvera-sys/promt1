@@ -1,0 +1,31 @@
+{% extends 'musicapp/base.html' %}
+{% block content %}
+<div class="panel">
+    <h2>Tu playlist inteligente</h2>
+    <p>Se genera con las canciones que más escuchaste recientemente.</p>
+    <h3>Semanal</h3>
+    <div class="card-grid">
+        {% for item in playlist %}
+            <div class="card">
+                <h3>{{ item.song.title }}</h3>
+                <p>{{ item.song.artist }}</p>
+                <p>Reproducciones: {{ item.plays }}</p>
+            </div>
+        {% empty %}
+            <p>Aún no hay reproducciones recientes esta semana.</p>
+        {% endfor %}
+    </div>
+    <h3>Mensual</h3>
+    <div class="card-grid">
+        {% for item in monthly_playlist %}
+            <div class="card">
+                <h3>{{ item.song.title }}</h3>
+                <p>{{ item.song.artist }}</p>
+                <p>Reproducciones: {{ item.plays }}</p>
+            </div>
+        {% empty %}
+            <p>Aún no hay reproducciones recientes este mes.</p>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

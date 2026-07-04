@@ -1,0 +1,33 @@
+{% extends 'musicapp/base.html' %}
+{% block content %}
+<div class="panel">
+    <h2>Catálogo musical</h2>
+    <div class="toolbar">
+        <form method="get" class="search-form">
+            <input type="text" name="q" value="{{ query }}" placeholder="Buscar por artista o título">
+            <button type="submit">Buscar</button>
+        </form>
+        <a class="btn" href="{% url 'create_song' %}">Agregar canción</a>
+    </div>
+    <div class="card-grid">
+        {% for song in songs %}
+            <div class="card">
+                <h3>{{ song.title }}</h3>
+                <p>{{ song.artist }}</p>
+                <p>{{ song.genre }} · {{ song.duration }}</p>
+                <p>{{ song.description }}</p>
+                <form method="post" action="{% url 'play_song' song.id %}">
+                    {% csrf_token %}
+                    <button type="submit">Reproducir</button>
+                </form>
+                <div class="actions">
+                    <a class="btn small" href="{% url 'update_song' song.id %}">Editar</a>
+                    <a class="btn small danger" href="{% url 'delete_song' song.id %}">Borrar</a>
+                </div>
+            </div>
+        {% empty %}
+            <p>No se encontraron canciones.</p>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

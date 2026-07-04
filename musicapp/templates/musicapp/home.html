@@ -1,0 +1,12 @@
+{% extends 'musicapp/base.html' %}
+{% block content %}
+<div class="hero">
+    <h1>WaveBeat</h1>
+    <p>Tu universo musical con catálogo dinámico, búsquedas rápidas y playlists inteligentes.</p>
+    {% if user.is_authenticated %}
+        <a class="btn" href="{% url 'catalog' %}">Explorar catálogo</a>
+    {% else %}
+        <a class="btn" href="{% url 'login' %}">Ingresar</a>
+    {% endif %}
+</div>
+{% endblock %}
